@@ -1,0 +1,1378 @@
+    /* GENERAL PAGE SETTINGS */
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #FFFFFF;
+        color: #101018;
+    }
+
+    /* HEADER */
+
+    header {
+        background-color: #101018;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #D6B45C;
+    }
+
+    /* NAVIGATION BAR */
+    
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 35px;
+        min-height: 80px;
+    }
+    
+    /* NAVIGATION LINKS */
+
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin: 0;
+        padding: 0;
+    }
+
+    nav ul a {
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    nav ul a:hover {
+        color: #D6B45C;
+    }
+    
+    /* DAW CALLIGRAPHIC LOGO */
+
+    .logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        height: 65px;
+    }
+
+    .logo-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .logo-svg-text {
+        font-family: 'Great Vibes', cursive;
+        font-size: 44px;
+        font-weight: 600;
+        fill: url(#dawGold);
+        stroke: #8A5A12;
+        stroke-width: 1.8px;
+        stroke-linejoin: round;
+        paint-order: stroke fill;
+        filter: drop-shadow(0 0 2px #FFE7A3),
+                drop-shadow(0 0 5px #D6B45C),
+                drop-shadow(0 0 12px rgba(214, 180, 90, 0.8))
+                drop-shadow(0 0 22px rgba(214, 180, 90, 0.5));
+        animation: dawRadiance 2.5s ease-in-out infinite alternate;
+    }
+
+    .logo-svg-text-base {
+        font-family: 'Great Vibes', cursive;
+        font-size: 44px;
+        font-weight: 600;
+        fill: url(#dawGold);
+        opacity: 0.55;
+        filter: 
+           drop-shadow(0 0 5px rgba(214, 180, 90, 0.75))
+           drop-shadow(0 0 11px rgba(214, 180, 90, 0.5));
+    }
+
+    @keyframes dawRadiance {
+        from {
+            filter: 
+                 drop-shadow(0 0 2px #D6B45C),
+                 drop-shadow(0 0 5px #D6B45C),
+                 drop-shadow(0 0 10px rgba(214, 180, 90, 0.6))
+                 drop-shadow(0 0 20px rgba(214, 180, 90, 0.3));
+        }
+
+        to {
+            filter: 
+                drop-shadow(0 0 3px #FFE7A3)
+                drop-shadow(0 0 8px #D6B45C)
+                drop-shadow(0 0 16px rgba(214, 180, 90, 1))
+                drop-shadow(0 0 26px rgba(214, 180, 90, 0.7));
+        }
+    }
+
+    /* DAW LIGHTNING AND ELECTRICAL EFFECTS */
+
+    /* lightning colors */
+
+    .flash-gold {
+        color: #D6B45C;
+    }
+
+    .flash-cyan {
+        color: #00E5FF;
+    }
+
+    .flash-violet {
+        color: #B388FF;
+    }
+
+    .flash-pink {
+        color: #FF4FD8;
+    }
+
+    /* LIGHTNING BOLT APPERANCE */
+
+    .lightning-bolt,
+    .lightning-branch {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5px;
+        opacity: 0;
+        filter: 
+           drop-shadow(0 0 2px #FFFFFF)
+           drop-shadow(0 0 5px currentColor)
+           drop-shadow(0 0 9px currentColor);
+        animation: dawLightningFlash 3.6s ease-in-out infinite;
+    }
+
+    /* STAGGER THE LIGHTNING FLASHES */
+
+    .flash-gold .lightning-bolt,
+    .flash-cyan .lightning-branch {
+        animation-delay: 0s;
+    }
+
+    .flash-cyan .lightning-bolt,
+    .flash-cyan .lightning-branch {
+        animation-delay: 0.7s;
+    }
+
+    .flash-violet .lightning-bolt,
+    .flash-violet .lightning-branch {
+        animation-delay: 1.4s;
+    }
+
+    .flash-pink .lightning-bolt,
+    .flash-pink .lightning-branch {
+        animation-delay: 2.1s;
+    }
+
+    /* LIGHTNING FLASH TIMINGS */
+
+    @keyframes dawLightningFlash {
+        0%, 4%, 18%, 100% {
+            opacity: 0;
+        }
+
+        5% {
+            opacity: 1;
+        }
+
+        8% {
+            opacity: 0.25;
+        }
+
+        11% {
+            opacity: 1;
+        }
+
+        15% {
+            opacity: 0.8;
+        }
+        
+    }
+
+    /* ELECTRIC PARTICLES */
+
+    .electric-particle {
+        fill: currentColor;
+        stroke: #FFFFFF;
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        filter: 
+           drop-shadow(0 0 2px #FFFFFF)
+           drop-shadow(0 0 5px currentColor);
+        animation: dawElectricParticles 3.6s ease-out infinite;
+    }
+
+    /* PARTICLE COLORS AND TIMING */
+
+    .flash-gold .electric-particle {
+        animation-delay: 0.12s;
+    }
+
+    .flash-cyan .electric-particle {
+        animation-delay: 0.82s;
+    }
+
+    .flash-violet .electric-particle {
+        animation-delay: 1.52s;
+    }
+
+    .flash-pink .electric-particle {
+        animation-delay: 2.22s;
+    }
+
+    /* PARTICLES LINGER AFTER THE LIGHTNING FADES */
+
+    @keyframes dawElectricParticles {
+        0%, 5% {
+            opacity: 0;
+            transform: scale(0.3)
+        translate(0, 0);
+        }
+
+        10% {
+            opacity: 1;
+            transform: scale(1.2)
+        translate(1px, -2px);
+        }
+
+        25% {
+            opacity: 0.9;
+            transform: scale(0.9)
+        translate(-2px, -4px);
+        }
+
+        45% {
+            opacity: 0.5;
+            transform: scale(0.6)
+        translate(2px, -6px);
+        }
+
+        65%, 100% {
+            opacity: 0;
+            transform: scale(0.2)
+        translate(-2px, -8px);
+        }
+    }
+
+    /* DAW LOGO HOVER AND TOOLTIP */
+
+    .logo {
+        position: relative;
+        overflow: visible;
+    }
+
+    /* TOOLTIP */
+
+    .logo-tooltip {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%)
+    translateY(4px);
+        padding: 8px 13px;
+        box-sizing: border-box;
+        background: #292333;
+        color: #FFE7A3;
+        border: 3px solid #FFF200;
+        border-radius: 9px;
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        z-index: 200;
+        transition: 
+             opacity 0.2s ease,
+             transform 0.2s ease,
+             visibility 0.2s ease;
+    }
+
+    /* ELECTRIC GOLD POINTER */
+
+    .logo-tooltip::before {
+        content: "";
+        position: absolute;
+        bottom: calc(100% - 1px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+        border-bottom: 10px solid #FFF200;
+    }
+
+    /* INNER POINTER */
+
+    .logo-tooltip::after {
+        content: "";
+        position: absolute;
+        bottom: calc(100% - 2px);
+        left: 50%;
+        transform: 
+    translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+        border-bottom: 8px solid #292333;
+    }
+
+    /* SHOW TOOLTIP */
+
+    .logo:hover .logo-tooltip,
+    .logo:focus-visible .logo-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%)
+    translateY(0);
+    } 
+
+    /* PLAIN DAW TEXT IN ORIGINAL GOLD */
+
+    .logo::after {
+        content: "DAW";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-family: Arial, sans-serif;
+        font-size: 44px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0;
+        color: #D6B45C;
+        opacity: 0;
+        visibility: hidden;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    /* SHOW PLAIN TEXT ON HOVER */
+
+    .logo:hover::after,
+    .logo:focus-visible::after {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* FORCE THE ORIGINAL SVG TO DISAPPEAR ON HOVER */
+
+    a.logo:hover svg,
+    a.logo:focus-visible svg {
+        opacity: 0 !important;
+    }
+
+    /* SEARCH FORM */
+
+    .search-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height:40px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background-color: transparent;
+        color: #9B5CFF;
+        cursor: pointer;
+    }
+
+    .search-button:hover {
+        background-color: #292333;
+    }
+
+    .search-form input::placeholder {
+        color: #B9C5D6;
+    }
+
+    /* SECTION 1: SEARCH PAGE */
+
+    .search-page {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 5px 20px 40px;
+        position: relative;
+        background-color: #25212B;
+        box-sizing: border-box;
+    }
+
+    /* SECTION 2: BACK BUTTON */
+
+    .back-button {
+        position: relative;
+        top: -3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 58px;
+        padding: 0 2px;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        text-decoration: none;
+        color: #D6B45C;
+        border: 2.5px solid transparent;
+        border-radius: 15px;
+        background: 
+          linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.25) 0%,
+            rgba(255, 255, 255, 0.08) 22%,
+            rgba(155, 92, 255, 0.20) 55%,
+            rgba(30, 20, 48, 0.55) 100%
+          ) padding-box,
+          
+          linear-gradient(
+            135deg,
+            #FFF1BD 0%,
+            #D6B45C 22%,
+            #8A5E12 48%,
+            #FFE7A3 72%,
+            #A87932 100%
+          )border-box;
+
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+
+        box-shadow: 
+          0 2px 0 #FFE7A3, 
+          0 4PX 0 #A87932,
+          0 6px 0 #60400F,
+          0 9px 13px rgba(0, 0, 0, 0.55),
+          0 0 7px rgba(155, 92, 255, 0.55),
+          inset 0 2px 3px rgba(255, 255, 255, 0.38),
+          inset 0 1px 5px rgba(255, 255, 255, 0.16),
+          inset 0 -3px 5px rgba(0, 0, 0, 0.35);
+
+        transition: 
+          transform 0.18s ease,
+          box-shadow 0.2s ease,
+          filter 0.2s ease;
+    }
+
+    .back-button::before,
+    .back-button::after {
+        content: "";
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .back-button::before {
+        top: 4px;
+        left: 4px;
+        border-top: 1.5px solid #80551F;
+        border-left: 1.5px solid #80551F;
+        border-radius: 3px 0 0 0;
+        filter: drop-shadow(0 0 1px rgba(255, 231, 163, 0.25));
+    }
+
+    .back-button::after {
+        right: 4px;
+        bottom: 4px;
+        border-right: 1.5px solid #FFE7A3;
+        border-bottom: 1.5px solid #FFE7A3;
+        border-radius: 0 0 3px 0;
+        filter: drop-shadow(0 0 1px rgba(214, 180, 92, 0.25));
+    }
+
+    .back-button-arrow {
+        display: block;
+        width: 68px;
+        height: 48px;
+        overflow: visible;
+        pointer-events: none;
+        filter: 
+          brightness(1.12)
+          drop-shadow(0 0 1px #FFF5D0)
+          drop-shadow(0 0 2px rgba(214, 180, 92, 0.9));
+    }
+
+    @media (hover: hover) {
+        .back-button:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+
+            box-shadow: 
+              0 3px 0 #FFE7A3,
+              0 5px 0 #A87932,
+              0 7px 0 #60400F,
+              0 0 12px 16px rgba(0, 0, 0, 0.55),
+              0 0 9px rgba(155, 92, 255, 0.65),
+              inset 0 2px 4px rgba(255, 255, 255, 0.4),
+              inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+        }
+    }
+
+    .back-button:active {
+        transform: translateY(5px);
+        box-shadow: 
+          0 1px 0 #A87932,
+          0 2px 3px rgba(0, 0, 0, 0.45),
+          0 0 5px rgba(155, 92, 255, 0.35),
+          inset 0 2px 4px rgba(0, 0, 0, 0.35),
+          inset 0 1px 3px rgba(255, 255, 255, 0.15);
+    }
+
+    .back-button:focus-visible {
+        outline: 2px solid #FFE7A3;
+        outline-offset: 4px;
+    }
+
+    /* SEARCH BAR AND BACK BUTTON ROW */
+
+    .search-top-row {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        padding-top: 32px;
+        box-sizing: border-box;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background-color: #25212B;
+    }
+
+    .search-top-row .main-search-form {
+        flex: 1;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+    }
+
+    /* LEFT SEARCH UTILITY BUTTON */
+
+    .search-utility-button {
+        position: absolute;
+        left: 2px; 
+        top: 2px;
+        bottom: 0;
+        transform: none;
+        width: 70px;
+        height: 55px;
+        min-width: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-right: 2px solid #9B5CFF;
+        border-radius: 15px;
+        background: #292333;
+        color: #D6B45C;
+        padding: 8px;
+        cursor: pointer;
+        flex-shrink: 0;
+        z-index: 2;
+    }
+
+    .search-utility-icon {
+        width: 25px;
+        height: 25px;
+        display: block;
+    }
+
+    /* SECTION 3: SEARCH CONTAINER */
+
+    .search-container {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* SECTION 4: SEARCH HEADING */
+
+    .search-container h1 {
+        color: #D6B45C;
+        font-family: "Brush Script MT", "Segoe Script", cursive;
+        font-weight: normal;
+        font-size: 36px;
+        text-shadow: 0 0 3px #B8860B;
+        margin-bottom: 10px;
+    }
+
+    .search-container p {
+        color: #E4DCEB;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    /* SECTION 5: MAIN SEARCH FORM */
+
+    .main-search-form {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* SECTION 6: SEARCH INPUT */
+
+    /* .main-search-form textarea {
+        position: relative;
+        width: 100%;
+        min-height: 56px;
+        max-height: 180px;
+        padding: 16px 130px 16px 95px;
+        box-sizing: border-box;
+        border: 2px solid #9B5CFF;
+        border-radius: 15px;
+        outline: none;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        word-spacing: 1px;
+        resize: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background-color: #292333;
+        background-image: 
+             linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02)),
+             linear-gradient(
+                145deg,
+                rgba(41, 35, 51, 0.42),
+                rgba(32, 26, 43, 0.28)
+             ),
+        
+             radial-gradient(ellipse at 75% 65%, rgba(210, 225, 255, 0.13), transparent 30%);
+             background-size: 100% 100%, 100% 100%, 160% 160%, 170% 170%;
+             background-position: 0% 0%, 0% 0%, 0% 50%, 100% 50%;
+             box-shadow: 
+               inset 0 1px 3px rgba(255, 255, 255, 0.18),
+               inset 0 3px 8px rgba(0, 0, 0, 0.20),
+               0 0 5px rgba(155, 92, 255, 0.45),
+               0 0 12px rgba(155, 92, 255, 0.25);
+
+        transition: 
+            background 0.7s ease,
+            border-color 0.5s ease,
+            box-shadow 0.5s ease;
+    } */
+
+    .main-search-form textarea {
+        position: relative;
+        width: 100%;
+        min-height: 56px;
+        max-height: 180px;
+        padding: 16px 130px 16px 95px;
+        box-sizing: border-box;
+        border: 2px solid #9B5CFF;
+        border-radius: 15px;
+        outline: none;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 17px;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        word-spacing: 1px;
+        resize: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background-color: #1C1629;
+        background-image: 
+             linear-gradient(125deg, rgba(200, 230, 255, 0.18) 0%,
+             transparent 25%,
+             rgba(180, 160, 255, 0.12) 50%,
+             transparent 75%,
+             rgba(220, 240, 255, 0.1) 100%
+             ),
+             linear-gradient(160deg, #2B2140 0%, #1C1629 55%, #140F1F 100%),
+        
+             repeating-linear-gradient(
+                135deg,
+                transparent 0px,
+                transparent 11px,
+                rgba(190, 220, 255, 0.09) 12px,
+                transparent 14px,
+                transparent 26px
+             )
+             radial-gradient(ellipse at 75% 25%, rgba(170, 210, 255, 0.2), transparent 45%),
+             radial-gradient(ellipse at 15% 80%, rgba(140, 100, 220, 0.14), transparent 50%);
+             background-size: 100% 100%, 100% 100%, 180% 180%, 150% 150%, 130% 130%;
+             background-position: 0% 0%, 0% 0%, 0% 0%, 70% 20%, 20% 80%;
+             box-shadow: 
+               inset 0 1px 5px rgba(200, 230, 255, 0.22),
+               inset 0 4px 14px rgba(0, 0, 0, 0.4),
+               0 0 12px rgba(155, 92, 255, 0.4),
+               0 0 28px rgba(155, 92, 255, 0.25);
+
+        transition: 
+            border-color 0.4s ease,
+            box-shadow 0.4s ease;
+        animation: frozen-crystal 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes frozen-crystal {
+            0% {
+                background-position: 0% 0%, 0% 0%, 0% 0%, 70% 20%, 20% 80%;
+            }
+            50% {
+                background-position: 0% 0%, 0% 0%, 30% 40%, 50% 40%, 40% 50%;
+            }
+            100% {
+                background-position: 0% 0%, 0% 0%, 70% 60%, 30% 70%, 60% 30%;
+            }
+        }
+
+        .main-search-form textarea:focus { 
+            border-color: #D6B45C;
+            box-shadow: 
+              inset 0 1px 5px rgba(200, 230, 255, 0.22),
+              inset 0 4px 14px rgba(0, 0, 0, 0.4),
+              0 0 12px rgba(214, 180, 90, 0.45),
+              0 0 24px rgba(155, 92, 255, 0.25);
+        }
+
+    /* .main-search-form textarea.is-typing:focus {
+        border-color: #A8E8FF;
+    } */
+
+    /* .main-search-form textarea.is-typing {
+        padding-right: 135px;
+
+        background-image: 
+            linear-gradient(
+                115deg,
+                rgba(255, 255, 255, 0.14),
+                transparent 25%,
+                rgba(214, 180, 90, 0.12) 48%,
+                transparent 72%,
+                rgba(255, 255, 255, 0.10)
+            ),
+            
+            linear-gradient(
+                145deg,
+                rgba(100, 85, 125, 0.18),
+                rgba(41, 35, 51, 0.75) 55%,
+                rgba(80, 65, 105, 0.15)
+            );
+
+        animation: none;
+        background-size: 100% 100%;
+        background-position: 0% 0%;
+        border-color: #D6B45C;
+        
+        box-shadow: 
+            inset 0 1px 3px rgba(255, 255, 255, 0.22),
+            inset 0 3px 8px rgba(0, 0, 0, 0.14),
+            0 0 6px rgba(214, 180, 90, 0.7),
+            0 0 14px rgba(155, 92, 255, 0.4);
+    } */
+
+    /* .main-search-form textarea:focus {
+        border-color: #D6B45C;
+    } */
+
+    /* SEARCH INPUT WRAPPER */
+
+    .search-input-wrapper {
+        position: relative;
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* DAW MINI LOGO */
+
+    .search-placeholder {
+        position: absolute;
+        top: 50%;
+        left: 110px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        column-gap: 18px;
+        color: #9B5CFF;
+        font-family: 'Gret Vibes', cursive;
+        font-size: 24px;
+        text-shadow: 
+          0 0 5px rgba(155, 92, 255, 0.8),
+          0 0 10px rgba(155, 92, 255, 0.55);
+        outline: none;
+        pointer-events: none;
+    }
+
+    /* GOLD DAW TEXT */
+
+    .search-placeholder-daw {
+        font-family: "Great Vibes", cursive;
+        font-size: 24px;
+        right: 2px;
+        font-weight: normal;
+        color: #D6B45C;
+        text-shadow: 0 0 5px #D6B45C,
+                     0 0 10px rgba(214, 180, 92, 0.6);
+    }
+    
+    /* HIDE PLACEHOLDER WHEN SEARCH IS ACTIVE */
+
+    .search-input-wrapper:focus-within .search-placeholder {
+        opacity: 0;
+    } 
+
+    /* SECTION 7: POPULAR SEARCHES */
+
+    .search-suggestions {
+        margin-top: 40px;
+        text-align: left;
+    }
+
+    .search-suggestions h2 {
+        color: #D6B45C;
+        font-size: 20px;
+    }
+
+    .search-suggestions ul {
+        list-style: none;
+        padding: 0;
+        margin: 6px 0 12px;
+    }
+
+    .search-suggestions li{
+        padding: 14px 5px;
+        color: #FFFFFF;
+        border-bottom: 1px solid #3A3345;
+    }
+
+    /* SECTION 8: MOBILE RESPONSIVENESS */
+
+    @media (max-width: 600px) {
+
+        .search-page {
+            padding: 90px 15px 30px;
+        }
+
+        .search-container h1 {
+            font-size: 25px;
+        }
+    
+
+        .main-search-form input {
+             min-height: 54px;
+             font-size: 15px;
+             padding: 13px 16px;
+        }
+
+    /* SECTION 8A: SEARCH SUGGESTIONS MOBILE STYLING */
+    
+        .popular-search-item {
+            padding: 13px;
+            gap: 12px;
+       }
+
+        .search-tags span {
+            padding: 9px 13px;
+            font-size: 13px;
+        }
+
+    }
+
+    /* SECTION 9: SEARCH SECTION HEADINGS */
+
+    .search-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+    }
+
+    .search-section-heading h2,
+    .search-suggestions h2 {
+        color: #D6B45C;
+        text-shadow: 0 0 2px #D6B45C, 0 0
+         12px #D6B45C, 0 0 20px #B8860B;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* SEARCH 10: RECENT SEARCHES */
+
+    #clearRecentSearches {
+        background: none;
+        border: none;
+        color: #9B5CFF;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .search-tags {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        gap: 10px;
+        width: 100%;
+    }
+
+    /* SECTION 10A: TRENDING BADGE */
+
+    .trending-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        padding: 5px 10px;
+        border: 2px solid #008F3D;
+        box-shadow: 
+            0 0 5px #008F3D,
+            0 0 10px #00B84A,
+            0 0 15PX #008F3D;
+
+        border-radius: 8px;
+        background-color: #393044;
+        transform: translateY(-6px);
+        outline: none;
+    }
+
+    /* TRENDING ARROW */
+
+    .trending-icon {
+        width: 38px;
+        height: 38px;
+        color: #D900A8;
+        flex-shrink: 0;
+        stroke-width: 2.5;
+        filter: drop-shadow(0 0 3px #D900A8)
+                drop-shadow(0 0 7px #D900A8)
+                drop-shadow(0 0 12px #FFFFFF);
+        animation: trendingArrowShine 1.8s ease-in-out infinite alternate;
+        outline: none;
+    }
+
+    @keyframes trendingArrowShine {
+        from {
+            filter: drop-shadow(0 0 3px #D900A8)
+                    drop-shadow(0 0 7px #D900A8);
+        }
+
+        to {
+            filter: drop-shadow(0 0 6px #D900A8)
+                    drop-shadow(0 0 13px #D900A8)
+                    drop-shadow(0 0 17px #FFFFFF);
+        }
+    }
+
+    /* TRENDING LETTERING */
+
+    .trending-badge span {
+        font-family: 'Audiowide', sans-serif;
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: 1.2px;
+        color: #D7FF36;
+        text-shadow: 0 0 3px #D7FF36,
+                     0 0 7px #D7FF36,
+                     0 0 12px rgba(215, 255, 54, 0.8);
+        animation: trendingGlitter 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes trendingGlitter {
+        from {
+            text-shadow: 
+                0 0 3px #D7FF36,
+                0 0 7px #D7FF36,;
+        }
+        to {
+            text-shadow: 
+                0 0 4px #D7FF36,
+                0 0 10px #D7FF36,
+                0 0 16px #D7FF36;
+        }
+    }
+
+    /* RECENT SEARCH ROWS */
+
+    .recent-search-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 14px;
+        margin-bottom: 5px;
+        color: #19324A;
+        background-color: #BFE7FF;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.25s ease,
+                         color 0.25s ease,
+                         transform 0.25s ease;
+        outline: none;
+    }
+
+    .recent-search-item:hover {
+        background-color: #FF9B7A;
+        color: #713B24;
+        transform: scale(1.04);
+        font-size: 18px;
+        z-index: 2;
+    }
+
+    .recent-search-item .search-icon {
+        color: #19324A;
+        font-size: 16px;
+        flex-shrink: 0;
+        transition: color 0.25s ease;
+    }
+
+    /* SECTION 11: POPULAR SEARCHES */
+
+    .search-suggestions {
+        margin-top: 35px;
+        text-align: left;
+    }
+
+    .popular-search-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 14px;
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+
+    .popular-search-item .search-icon {
+        color: #9B5CFF;
+        outline: none;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .popular-search-item:hover {
+        background-color: #8C1D4F;
+        color: #FFF0D8;
+    }
+
+    .trending-label {
+        color: #FFFFFF;
+        background-color: #7028D9;
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* SECTIO0N 12: LIVE SUGGESTIONS */
+
+    .live-suggestions {
+        margin-top: 20px;
+        text-align: left;
+    }
+
+    .live-suggestions:empty {
+        display: none;
+    }
+
+    /* SECTION 13: SEARCH RESULTS */
+
+    #searchResults {
+        margin-top: 25px;
+        color: #40304F;
+    }
+
+    /* TRENDING BADGE INNER GLITTER */
+
+    .trending-badge {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    /* GLITTER PARTICLES INSIDE THE GREEN BORDER */
+
+    .trending-badge::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 5px;
+        pointer-events: none;
+        z-index: 0;
+
+        background-image: 
+             radial-gradient(circle, #FFFFFF 1px, transparent 2px),
+             radial-gradient(circle, #D7FF36 1.2px, transparent 2px),
+             radial-gradient(circle, #FF4FD8 1px, transparent 2px),
+             radial-gradient(circle, #D6B45C 1px, transparent 2px);
+
+             background-size: 27px 25px, 35px 31px, 43px 39px, 51px 47px;
+             animation: trendingInnerGlitter 2s linear infinite;
+    }
+
+    /* KEEP THE LETTERING AND ARROW ABOVE THE GLITTER */
+
+    .trending-badge > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes trendingInnerGlitter {
+        0% {
+            background-position: 0 0, 0 0, 0 0, 0 0;
+            opacity: 0.45;
+        }
+
+        50% {
+            opacity: 1;
+        }
+
+        100% {
+            background-position: 27px 25px, 35px 31px, 43px 39px, 51px 47px;
+            opacity: 0.65;
+        }
+    }
+
+    /* POPULAR SEARCHES: INDIVIDUAL ICON COLOURS */
+    
+    .popular-search-list .popular-search-item:nth-child(1) .search-icon {
+        color: #FF8A00;
+    }
+
+    .popular-search-list .popular-search-item:nth-child(2) .search-icon {
+        color: #E53935;
+    }
+
+    .popular-search-list .popular-search-item:nth-child(3) .search-icon {
+        color: #2979FF;
+    }
+
+    .popular-search-list .popular-search-item:nth-child(4) .search-icon {
+        color: #00BFA5;
+    }
+
+    .popular-search-list .popular-search-item:nth-child(5) .search-icon {
+        color: #B388FF
+    }
+
+    .popular-search-list .popular-search-item:nth-child(6) .search-icon {
+        color: #E6EDF5;
+    }
+
+    /* SECTION 14: YOU MAY ALSO LIKE */
+
+    /* Heading */
+
+    .live-suggestions h2 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: #FFE7A3;
+        margin-bottom: 15px;
+        text-shadow:
+            0 0 5px #FFD700,
+            0 0 10px #FFD700,
+            0 0 18px #FFBF00;
+    }
+
+    /* Individual suggestion row */
+
+    .suggestion-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+    }
+
+    /* X button on every suggestion */
+
+    .suggestion-remove {
+        background: transparent;
+        border: none;
+        color: #FFE7A3;
+        font-size: 22px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    /* SECTION 15: CLEAR SEARCH X BUTTON */
+
+    .clear-search-button {
+        position: absolute;
+        top: 50%;
+        right: 82px;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #D6B45C;
+        font-size: 26px;
+        line-height: 1;
+        text-shadow: 
+            0 0 4px #D6B45C,
+            0 0 8px #D6B45C;
+        cursor: pointer;
+        flex-shrink: 0;
+    } 
+
+    /* SEARCH SUBMIT BUTTON */
+
+    .search-submit-button {
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #D6B45C;
+        border-radius: 11px;
+        background: #292333;
+        color: #D6B45C;
+        padding: 7px;
+        cursor: pointer;
+    }
+
+    .search-submit-button svg {
+        width: 23px;
+        height: 23px;
+        display: block;
+    }
+
+    /* DAW GOLD CHATGPT-STYLE MICROPHONE */
+
+    .voice-mic-button {
+        position: absolute;
+        right: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #D6B45C;
+        filter: 
+           drop-shadow(0 0 2px rgba(214, 180, 90, 0.9))
+           drop-shadow(0 0 4px rgba(214, 180, 90, 0.45));
+        padding: 6px;
+        cursor: pointer;
+        z-index: 5;
+        flex-shrink: 0;
+    }
+
+    /* MICROPHONE SVG ICON */
+
+    .voice-mic-icon {
+        width: 27px;
+        height: 27px;
+        display: block;
+        overflow: visible;
+        color: #D6B45C;
+    }
+
+    /* DAW ANIMATED SPARKS */
+
+    .logo-sparks {
+        overflow: visible;
+    }
+
+    .logo-spark {
+        fill: #FFFFFF;
+        stroke: #FFE7A3;
+        stroke-width: 1;
+        stroke-linecap: round;
+        opacity: 0;
+
+        filter: 
+            drop-shadow(0 0 3px #FFFFFF)
+            drop-shadow(0 0 6px #00E5FF)
+            drop-shadow(0 0 10px #FF4FD8);
+
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: dawSparkle 2.8s ease-in-out infinite;
+    }
+
+    /* DIFFERENT SPARK TIMINGS */
+
+    .spark-one {
+        animation-delay: 0s;
+    }
+
+    .spark-two {
+        animation-delay: 0.6s;
+    }
+
+    .spark-three {
+        animation-delay: 1.1s;
+    }
+
+    .spark-four {
+        animation-delay: 1.6s;
+    }
+
+    .spark-five {
+        animation-delay: 2.1s;
+    }
+
+    .spark-six {
+        animation-delay: 2.5s;
+    }
+
+    /* SPARK BRIGHTNESS AND MOVEMENT */
+
+    @keyframes dawSparkle {
+        0%, 100% {
+            opacity: 0;
+            transform: scale(0.3)
+    rotate(0deg);
+        }
+
+        35% {
+            opacity: 1;
+            transform: scale(1.3)
+    rotate(45deg)
+        }
+
+        65% {
+            opacity: 0.8;
+            transform: scale(1.3)
+    rotate(90deg);
+        }
+    }

@@ -1,0 +1,265 @@
+         <!DOCTYPE html>
+         <html lang="en">
+         <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          
+          <title>DAW - DeFaamercist Akube Wears</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts/.googleapis.com/css2?family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com"crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+          <!-- CONNECT THE CSS -->
+
+          <link rel="stylesheet" href="css/style.css">
+         
+        </head>
+         <body>
+             
+              <!-- SECTION 1: SEARCH PAGE -->
+
+              <main class="search-page">
+
+                <!-- SECTION 2: MAIN SEARCH CONTAINER -->
+
+                <section class="search-container">
+
+                  <!-- SECTION 3: BACK BUTTON AND SEARCH BAR -->
+
+                  <div class="search-top-row">
+
+                    <!-- <a href="index.html" class="back-button" aria-label="Back to homepage">
+                      &#8249;
+                    </a> -->
+
+                    <a href="index.html" class="back-button" aria-label="Back to homepage">
+
+                    <svg class="back-button-arrow" viewBox="0 0 24 32" xlmns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      
+                      <defs>
+                        <linearGradient id="DAW-arrow-gold" x1="0" y1="0" x2="1" y2="1">
+                          
+                          <stop offset="0%" stop-color="#FFF1BD"/>
+                          <stop offset="20%" stop-color="#D6A84F"/>
+                          <stop offset="45%" stop-color="#8A5E12"/>
+                          <stop offset="65%" stop-color="#C58B45"/>
+                          <stop offset="82%" stop-color="#FFE7A3"/>
+                          <stop offset="100%" stop-color="#A87932"/>
+
+                        </linearGradient>
+                      </defs>
+
+                      <path d="M23 7 L1 16 L23 25" fill="none" stroke="url(#DAW-arrow-gold)"
+                       stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    </svg>
+
+                    </a>
+
+                    <form class="main-search-form" id="mainSearchForm">
+
+                      <!-- MIDDLE: SEARCH INPUT AREA -->
+
+                      <div class="search-input-wrapper">
+
+                      <button type="button" class="search-utility-button" aria-label="Search utilities">
+
+                      <svg class="search-utility-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                      <path d="M4 7H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+                      <circle cx="9" cy="7" r="2" fill="#292333" stroke="currentColor" stroke-width="1.8"/>
+
+                      <circle cx="15" cy="17" r="2" fill="#292333" stroke="currentColor" stroke-width="1.8"/>
+
+                      </svg>
+
+                      </button>
+
+                      <!-- MULTILINE SEARCH FIELD -->
+
+                      <textarea id="mainSearchInput" name="search" placeholder=""
+                      aria-label="Search DAW Products" autocomplete="off" rows="1">
+                    </textarea>
+
+                      <!-- CUSTOM SEARCH PLACEHOLDER -->
+
+                      <span class="search-placeholder">
+                               
+                              <span>Search</span>
+
+                              <span class="search-placeholder-daw">DAW</span>
+
+                              <span class="normal">Products</span>
+                              
+                      </span>
+
+                      <!-- CLEAR SEARCH BUTTON -->
+
+                        <button class="clear-search-button" type="button" aria-label="Clear search">
+                          &#10005;
+                        </button>
+
+                        <!-- SEARCH SUBMIT BUTTON -->
+
+                        <button class="search-submit-button" type="submit" aria-label="Submit search">
+                          
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                          <path d="M5 12H19M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                          </svg>
+
+                        </button>
+                      
+                      </div>
+
+                    </form>
+
+                  </div>
+
+                  <!-- YOU MAY ALSO LIKE -->
+
+                  <section class="live-suggestions" id="live-suggestions" hidden>
+
+                    <h2>You may also like</h2>
+
+                    <div id="suggestion-list"></div>
+
+                  </section>
+
+                  <!-- SECTION 4: RECENT SEARCHES -->
+
+                  <section class="recent-searches">
+
+                    <div class="search-section-heading">
+
+                      <h2>Recent Searches</h2>
+
+                      <button type="button" id="clearRecentSearches"> Clear </button>
+
+                    </div>
+
+                    <div id="recentSearchList" class="search-tags">
+                      
+                    <div class="recent-search-item">
+                      
+                            <span>Akube Outfits</span>
+
+                    </div>
+
+                    <div class="recent-search-item">
+                      
+                            <span>Sneakers</span>
+
+                    </div>
+
+                    <div class="recent-search-item">
+
+                               <span>Men's fashion</span>
+
+                    </div>
+
+                </div>
+
+              </section>
+
+                  <!-- SECTION 5: POPULAR SEARCHES -->
+
+                  <section class="search-suggestions">
+
+                    <h2>Popular Searches</h2>
+
+                    <div class="trending-badge">
+
+                      <svg class="trending-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                      <path d="M22 7L13.5 15.5L8.5 10.5L2 17"></path>
+
+                      <path d="M16 7H22V13"></path>
+
+                      </svg>
+
+                      <span>Trending</span>
+
+                    </div>
+
+                    <div class="popular-search-list">
+
+                      <div class="popular-search-item">
+
+                        <span class="search-icon">&#128269;&#65038;</span>
+                        
+                        <span>Akube outfits</span>
+                        
+                      </div>
+
+                      <div class="popular-search-item">
+
+                        <span class="search-icon">&#128269;&#65038;</span>
+                             <span>Thrift wear</span>
+
+                      </div>
+
+                      <div class="popular-search-item">
+
+                        <span class="search-icon">&#128269;&#65038;</span>
+                             <span>Women's fashion</span>
+
+                      </div>
+
+                      <div class="popular-search-item">
+
+                        <span class="search-icon">&#128269;&#65038;</span>
+                             <span>Sneakers</span>
+
+                      </div>
+
+                      <div class="popular-search-item">
+
+                        <span class="search-icon">&#128269;&#65038;</span>
+                              <span>Traditional wear</span>
+
+                      </div>
+
+                      <div class="popular-search-item">
+                        
+                        <span class="search-icon">&#128269;&#65038;</span>
+                                  <span>Casual outfits</span>
+
+                      </div>
+
+                    </div>
+
+                  </section>
+
+                  <!-- SECTION 6: LIVE SEARCH SUGGESTIONS -->
+
+                  <div id="liveSuggestions" class="liveSuggestions">
+
+                  <!-- Live suggestions will appear here -->
+
+                  </div>
+
+                  <!-- SECTION 7: SEARCH RESULTS -->
+                   
+                  <div id="searchResults">
+                    
+                    <!-- Search results will appear here -->
+
+                  </div>
+
+                </section>
+
+              </main>
+
+              <!-- SECTION 8: JAVASCRIPT -->
+
+             <script src="js/search.js"></script>
+
+         </body>
+         </html>
